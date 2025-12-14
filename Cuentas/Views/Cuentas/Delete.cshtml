@@ -1,0 +1,52 @@
+﻿@model Cuentas.Models.Cuenta
+
+@{
+    ViewData["Title"] = "Eliminar Cuenta";
+}
+
+<h1 class="mb-4">Eliminar</h1>
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card my-4">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">Confirmar eliminación</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-danger">¿Estás seguro que deseas eliminar esta cuenta? Esta acción no se puede deshacer.</p>
+
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item">
+                        <span class="text-muted fw-bold">Número:</span>
+                        <span class="ms-2">@Html.DisplayFor(model => model.numero)</span>
+                    </li>
+                    <li class="list-group-item text-truncate">
+                        <span class="text-muted fw-bold">Descripción:</span>
+                        <span class="ms-2">@Html.DisplayFor(model => model.descripcion)</span>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="text-muted fw-bold">Créditos:</span>
+                        <span class="ms-2">@Html.DisplayFor(model => model.creditos)</span>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="text-muted fw-bold">Débitos:</span>
+                        <span class="ms-2">@Html.DisplayFor(model => model.debitos)</span>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="text-muted fw-bold">Balance:</span>
+                        <span class="ms-2">@Html.DisplayFor(model => model.balance)</span>
+                    </li>
+                </ul>
+
+                <div class="d-flex gap-2">
+                    <form asp-action="Delete" asp-route-id="@Model?.Id" method="post" class="m-0">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger">Borrar</button>
+                    </form>
+                    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+                    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Editar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

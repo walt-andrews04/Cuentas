@@ -1,0 +1,64 @@
+﻿@model Cuentas.Models.Cuenta
+
+@{
+    ViewData["Title"] = "Editar Cuenta";
+}
+
+<h1 class="mb-4">Editar Cuenta</h1>
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card my-4">
+            <div class="card-header">
+                <h5 class="mb-0">Editar</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label"><span class="text-muted fw-bold">Número:</span></label>
+                        <input asp-for="numero" class="form-control" />
+                        <span asp-validation-for="numero" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><span class="text-muted fw-bold">Descripción:</span></label>
+                        <input asp-for="descripcion" class="form-control" />
+                        <span asp-validation-for="descripcion" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><span class="text-muted fw-bold">Créditos:</span></label>
+                        <input asp-for="creditos" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="creditos" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><span class="text-muted fw-bold">Débitos:</span></label>
+                        <input asp-for="debitos" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="debitos" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><span class="text-muted fw-bold">Balance:</span></label>
+                        <input asp-for="balance" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="balance" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
